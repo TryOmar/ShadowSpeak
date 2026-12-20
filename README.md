@@ -1,188 +1,51 @@
 # ShadowSpeak
 
-A shadowing practice tool designed to help improve pronunciation and speaking skills through interactive text-to-speech and voice recording features. Perfect for language learners who want to practice speaking by listening to native-like pronunciation and comparing it with their own voice recordings.
+<div align="center">
 
-## Purpose
+[![Live Site](https://img.shields.io/badge/Live-GitHub%20Pages-10B981?style=for-the-badge)](https://tryomar.github.io/ShadowSpeak/)
+[![Discord](https://img.shields.io/badge/Discord-Join%20Community-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/tcbEqssNUd)
+[![GitHub](https://img.shields.io/badge/GitHub-Source-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/TryOmar/ShadowSpeak)
 
-ShadowSpeak is designed to help users improve their pronunciation and speaking skills by:
+[Live App](https://tryomar.github.io/ShadowSpeak/) • [Privacy Policy](https://tryomar.github.io/ShadowSpeak/privacy.html) • [Discord](https://discord.gg/tcbEqssNUd) • [Support](https://buymeacoffee.com/tryomar)
 
-- **Listening**: Hearing text spoken with natural pronunciation using high-quality text-to-speech voices
-- **Shadowing**: Practicing speaking by repeating after the audio playback
-- **Recording**: Recording your own voice to compare with the native pronunciation
-- **Comparing**: Playing back your recordings alongside the original audio to identify areas for improvement
+</div>
 
-This tool is especially useful for language learners, public speakers, and anyone looking to refine their pronunciation and speaking clarity.
+A free, ad-free, local-first shadowing practice tool for improving pronunciation in English (LTR) and Arabic (RTL) through interactive text-to-speech, word highlighting, and in-browser voice recording.
+
+## Monorepo Layout
+
+```text
+shadow-speak/
+├── website/                  # Zero-build static web app & privacy.html (GitHub Pages)
+├── discord/                  # Modular Discord server architect scripts & preferences
+├── marketing/                # Launch assets, scripts, and thumbnails
+├── .github/workflows/        # CI syntax checks & GitHub Pages deployment
+├── .gitignore
+├── shadow-speak.code-workspace
+└── README.md
+```
 
 ## Features
 
-### Core Features
-- **Multi-language Support**: Supports both Arabic (RTL) and English (LTR) text with automatic language detection
-- **Text-to-Speech**: Uses Web Speech API for natural voice synthesis with high-quality voices
-- **Voice Recording**: Record your voice after each sentence to practice pronunciation
-- **Voice Playback**: Listen to your recorded voice to compare with the original audio
-- **Word Highlighting**: Real-time word highlighting during playback for better tracking
-- **Sentence-by-Sentence Practice**: Practice one sentence at a time for focused learning
+- **Multi-language (Arabic RTL & English LTR):** Automatic direction detection with natural Web Speech API voices (Microsoft Edge recommended).
+- **Listen, Shadow, Record, Compare:** Real-time word highlighting, sentence-by-sentence playback, auto-recording after each sentence, and instant playback comparison.
+- **Controls & Stats:** Speed and pitch controls (0.5x to 2.0x), voice search, Play All / Play My Voice, sentence count, word count, and practice timer.
 
-### Playback Controls
-- **Play All**: Play all sentences sequentially for continuous practice
-- **Play Recordings**: Play back only your recorded voice for review
-- **Individual Sentence Playback**: Click on any sentence to play it
-- **Navigation Controls**: Move to previous or next sentence easily
-- **Stop Control**: Stop playback at any time
+## Free, Privacy & Local-First
 
-### Customization
-- **Voice Selection**: Choose from available system voices (recommended: Microsoft Edge browser for best voice quality)
-- **Speed Control**: Adjustable speech rate (0.5x to 2.0x) for comfortable listening
-- **Pitch Control**: Adjustable pitch (0.5x to 2.0x) to match your preference
+- **Free & Ad-Free:** No accounts, no tracking database, no external backend.
+- **Local-First Audio:** Voice recordings stay in your browser session only. See [`website/privacy.html`](website/privacy.html).
 
-### Practice Tracking
-- **Statistics Dashboard**: Track your progress with real-time statistics
-  - Total sentences processed
-  - Total words count
-  - Practice time tracking
-  - Current sentence indicator
+## Contributing & Support
 
-### User Experience
-- **Microphone Toggle**: Enable/disable automatic voice recording after each sentence
-- **Responsive Design**: Works seamlessly on desktop and mobile devices
-- **Modern UI**: Clean, intuitive interface with smooth animations and transitions
-- **Accessibility**: Keyboard navigation and semantic HTML for screen readers
+- **Contributions:** Ideas and pull requests are welcome. Please reach out on [Discord](https://discord.gg/tcbEqssNUd) first to align on scope before opening large PRs.
+- **Support:** Help keep ShadowSpeak free and maintained on [Buy Me a Coffee](https://buymeacoffee.com/tryomar). Supporters receive the `Supporter` Discord role and optional listing on the supporters wall (added manually after donating).
 
-### Community & Support
-- **Feedback Form**: Share your thoughts, report bugs, or suggest new features
-- **Discord Community**: Join our community to connect with other learners
-- **Support**: Help keep this free service alive with a donation
+## Links
 
-## Project Structure
-
-```
-ShadowSpeak/
-├── index.html              # Main HTML structure
-├── assets/
-│   ├── styles.css          # All CSS styles and responsive design
-│   ├── shadowReader.js     # Core ShadowReader class with all functionality
-│   └── main.js             # Application initialization and global functions
-└── README.md               # Project documentation
-```
-
-## File Descriptions
-
-### `index.html`
-- Clean HTML structure without embedded CSS or JavaScript
-- Links to external stylesheet and JavaScript files
-- Contains all UI elements and controls
-- Semantic markup for accessibility
-- Footer with community links (Feedback, Discord, Support)
-
-### `assets/styles.css`
-- Complete stylesheet with all visual styling
-- Responsive design for mobile and desktop
-- CSS Grid and Flexbox for layout
-- Custom styling for RTL/LTR text direction
-- Hover effects and transitions
-- Modern glassmorphism design for header cards
-- Footer card styling
-
-### `assets/shadowReader.js`
-- Main `ShadowReader` class containing all core functionality
-- Voice management and selection
-- Text processing and sentence splitting
-- Speech synthesis and playback controls
-- Word highlighting and visual feedback
-- Voice recording and playback functionality
-- Statistics tracking and timer management
-- Microphone permission handling
-
-### `assets/main.js`
-- Application initialization
-- Global function interface for HTML onclick handlers
-- DOM ready event listener
-- Clean separation of concerns
-
-## Usage
-
-### Basic Usage
-
-1. Open `index.html` in a modern web browser (recommended: Microsoft Edge for best voice quality)
-2. Enter Arabic or English text in the text area
-3. Select a voice from the dropdown menu
-4. Adjust speed and pitch as needed
-5. Click "Process Text" to prepare the text for playback
-
-### Listening and Shadowing
-
-1. Click on individual sentences to play them
-2. Use "Play All" to play all sentences sequentially
-3. Use navigation controls (Previous/Next) to move between sentences
-4. Watch the word highlighting to follow along with the audio
-
-### Recording and Comparing
-
-1. Enable the microphone by toggling "Enable Microphone"
-2. Allow microphone permissions when prompted by your browser
-3. After each sentence plays, your microphone will automatically start recording
-4. Speak the sentence to practice your pronunciation
-5. The recording will stop automatically after a pause
-6. Click on the recording duration indicator to play back your voice
-7. Use "Play My Voice" button to play back all your recordings sequentially
-8. Compare your pronunciation with the original audio to identify areas for improvement
-
-### Practice Tips
-
-- Start with slower speeds (0.8x - 1.0x) and gradually increase as you improve
-- Record yourself multiple times for the same sentence to track improvement
-- Focus on one sentence at a time for better learning outcomes
-- Use the statistics panel to track your practice progress
-- Practice regularly for best results
-
-## Browser Compatibility
-
-- **Recommended**: Microsoft Edge (best voice quality and performance)
-- Modern browsers with Web Speech API support
-- Chrome, Firefox, Safari, Edge (latest versions)
-- Mobile browsers on iOS and Android
-- **Note**: Microphone access requires HTTPS or localhost for security
-
-## Technical Details
-
-- **Web Speech API**: For text-to-speech functionality
-- **MediaRecorder API**: For voice recording functionality
-- **Vanilla JavaScript**: No external dependencies
-- **CSS3**: Modern styling with flexbox and grid
-- **Responsive Design**: Mobile-first approach
-- **Accessibility**: Semantic HTML and keyboard navigation
-- **Local Storage**: (if implemented) for saving preferences
-
-## Development
-
-The project is structured for easy maintenance and extension:
-
-- **Separation of Concerns**: HTML, CSS, and JavaScript are in separate files
-- **Modular JavaScript**: Core functionality is encapsulated in the ShadowReader class
-- **Clean Code**: Well-commented and organized code structure
-- **Extensible**: Easy to add new features or modify existing ones
-
-## Contributing
-
-We welcome contributions! Feel free to:
-
-- Report bugs through the [Feedback Form](https://forms.gle/MyJms2Y4A3pzaFS97)
-- Suggest new features
-- Join our [Discord Community](https://discord.gg/tcbEqssNUd)
-- Support the project with a [donation](https://buymeacoffee.com/tryomar)
-
-## Support
-
-If you find this tool helpful, please consider:
-
-- Sharing it with others who might benefit
-- Providing feedback to help us improve
-- Supporting the project to keep it free and accessible
-
-## License
-
-This project is open source and available under the MIT License.
-
-## Credits
-
-Made with 🤍 by Omar Abdelrahman
+- **Live App:** https://tryomar.github.io/ShadowSpeak/
+- **Privacy Policy:** https://tryomar.github.io/ShadowSpeak/privacy.html
+- **Discord:** https://discord.gg/tcbEqssNUd
+- **Feedback Form:** https://forms.gle/MyJms2Y4A3pzaFS97
+- **GitHub:** https://github.com/TryOmar/ShadowSpeak
+- **Support:** https://buymeacoffee.com/tryomar

@@ -1,0 +1,11 @@
+{
+  "folders": [
+    { "name": "ShadowSpeak (Root)", "path": "." },
+    { "name": "Website", "path": "website" },
+    { "name": "Discord", "path": "discord" },
+    { "name": "Marketing", "path": "marketing" }
+  ],
+  "settings": {
+    "editor.formatOnSave": true
+  }
+}

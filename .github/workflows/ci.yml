@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'website/**'
+      - 'discord/**'
+      - '.github/workflows/ci.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'website/**'
+      - 'discord/**'
+      - '.github/workflows/ci.yml'
+
+jobs:
+  syntax-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Syntax-check website JavaScript
+        run: |
+          for f in website/assets/*.js; do
+            echo "Checking $f"
+            node --check "$f"
+          done
+
+      - name: Syntax-check discord scripts
+        run: |
+          for f in discord/src/*.js discord/src/scripts/*.js; do
+            [ -f "$f" ] || continue
+            echo "Checking $f"
+            node --check "$f"
+          done
